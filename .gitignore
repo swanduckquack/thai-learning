@@ -1,0 +1,17 @@
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment files (never commit real keys!)
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

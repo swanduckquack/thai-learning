@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-secondary: #e5e5ea;
+  --surface-hover: #f7f7fa;
+  --separator: rgba(60, 60, 67, 0.12);
+  --text: #000000;
+  --text-secondary: rgba(60, 60, 67, 0.6);
+  --text-tertiary: rgba(60, 60, 67, 0.38);
+  --accent: #007aff;
+  --accent-hover: #0066d6;
+  --accent-soft: rgba(0, 122, 255, 0.1);
+  --accent-text: #ffffff;
+  --nav-bg: rgba(242, 242, 247, 0.82);
+
+  /* Tones — crisp, distinct, non-neon */
+  --tone-mid: #3a3a3c;
+  --tone-low: #007aff;
+  --tone-falling: #d70015;
+  --tone-high: #b25000;
+  --tone-rising: #248a3d;
+}
+
+.dark {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-secondary: #2c2c2e;
+  --surface-hover: #252528;
+  --separator: rgba(84, 84, 88, 0.45);
+  --text: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.6);
+  --text-tertiary: rgba(235, 235, 245, 0.35);
+  --accent: #0a84ff;
+  --accent-hover: #3399ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-text: #ffffff;
+  --nav-bg: rgba(20, 20, 22, 0.82);
+
+  --tone-mid: #e5e5ea;
+  --tone-low: #409cff;
+  --tone-falling: #ff6961;
+  --tone-high: #ffd426;
+  --tone-rising: #32d74b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
+      color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+.font-thai {
+  font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+}
+
+/* iOS inset grouped container */
+.ios-group {
+  background-color: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 0.5px solid var(--separator);
+}
+
+.ios-card {
+  background-color: var(--surface);
+  border-radius: 14px;
+  border: 0.5px solid var(--separator);
+}
+
+.ios-row {
+  transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ios-row:hover {
+  background-color: var(--surface-hover);
+}
+.ios-row:active {
+  transform: scale(0.992);
+  background-color: var(--surface-secondary);
+}
+
+.ios-divider {
+  border-color: var(--separator);
+}
+
+/* iOS Segmented Control */
+.ios-segment {
+  background-color: var(--surface-secondary);
+  border-radius: 9px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ios-segment-btn {
+  border-radius: 7px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.12s ease;
+}
+.ios-segment-btn:hover {
+  color: var(--text);
+}
+.ios-segment-btn:active {
+  transform: scale(0.96);
+}
+.ios-segment-btn[data-active='true'] {
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary {
+  background-color: var(--surface-secondary);
+  color: var(--text);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease;
+}
+.btn-secondary:hover {
+  opacity: 0.85;
+}
+.btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.btn-icon {
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.btn-icon:hover {
+  background-color: var(--surface-secondary);
+  color: var(--text);
+}
+.btn-icon:active {
+  transform: scale(0.92);
+}
+
+/* Subtle iOS view fade + lift */
+@keyframes iosEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ios-enter {
+  animation: iosEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Tones */
+.tone-mid { color: var(--tone-mid); }
+.tone-low { color: var(--tone-low); }
+.tone-falling { color: var(--tone-falling); }
+.tone-high { color: var(--tone-high); }
+.tone-rising { color: var(--tone-rising); }
+
+.tone-bg-mid { background-color: color-mix(in srgb, var(--tone-mid) 10%, transparent); }
+.tone-bg-low { background-color: color-mix(in srgb, var(--tone-low) 10%, transparent); }
+.tone-bg-falling { background-color: color-mix(in srgb, var(--tone-falling) 10%, transparent); }
+.tone-bg-high { background-color: color-mix(in srgb, var(--tone-high) 10%, transparent); }
+.tone-bg-rising { background-color: color-mix(in srgb, var(--tone-rising) 10%, transparent); }
+
+.tone-border-mid { border-color: color-mix(in srgb, var(--tone-mid) 25%, transparent); }
+.tone-border-low { border-color: color-mix(in srgb, var(--tone-low) 25%, transparent); }
+.tone-border-falling { border-color: color-mix(in srgb, var(--tone-falling) 25%, transparent); }
+.tone-border-high { border-color: color-mix(in srgb, var(--tone-high) 25%, transparent); }
+.tone-border-rising { border-color: color-mix(in srgb, var(--tone-rising) 25%, transparent); }
+
+/* Consonant classes */
+.cls-high { color: var(--tone-rising); }
+.cls-mid { color: var(--tone-low); }
+.cls-low { color: var(--tone-falling); }
+
+.cls-badge-high {
+  background-color: color-mix(in srgb, var(--tone-rising) 12%, transparent);
+  color: var(--tone-rising);
+}
+.cls-badge-mid {
+  background-color: color-mix(in srgb, var(--tone-low) 12%, transparent);
+  color: var(--tone-low);
+}
+.cls-badge-low {
+  background-color: color-mix(in srgb, var(--tone-falling) 12%, transparent);
+  color: var(--tone-falling);
+}
