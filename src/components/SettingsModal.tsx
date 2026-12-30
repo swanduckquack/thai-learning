@@ -264,11 +264,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         />
         {importMsg && <p className="px-3 text-[12px] text-[var(--text-secondary)]">{importMsg}</p>}
 
-        <ListGroup title="Portfolio">
+        <ListGroup>
           <ListRow
-            leading={<Palette className="h-4 w-4 text-[var(--accent)]" />}
-            title="Design System"
-            subtitle="Components, tokens & motion"
+            leading={<Palette className="h-4 w-4" />}
+            title="UI"
             chevron
             onClick={onOpenDesignSystem}
           />

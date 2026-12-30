@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Trash2, Volume2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ClipboardPaste, Trash2, Volume2, X } from 'lucide-react';
 import { GRADED_STORIES, WORD_LOOKUP } from '../data/thaiData';
 import { estimateThaiWordTone, isThaiText, segmentThaiText, TONE_META } from '../lib/thaiToneEngine';
 import { speakThai } from '../lib/thaiAudio';
@@ -47,10 +47,20 @@ export const ReadingAssistant: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-[32px] font-bold tracking-tight">Reader</h1>
-        <Button variant="ghost" size="sm" onClick={() => setPasteMode((p) => !p)}>
-          {pasteMode ? 'Cancel' : 'Paste'}
+      <div className="flex items-center justify-end gap-2">
+        <Button
+          variant="icon"
+          onClick={() => speakThai(text, state.scaffolding.audioRate)}
+          aria-label="Audio"
+        >
+          <Volume2 className="h-4 w-4" />
+        </Button>
+        <Button
+          variant="icon"
+          onClick={() => setPasteMode((p) => !p)}
+          aria-label="Paste"
+        >
+          {pasteMode ? <X className="h-4 w-4" /> : <ClipboardPaste className="h-4 w-4" />}
         </Button>
       </div>
 
@@ -91,17 +101,7 @@ export const ReadingAssistant: React.FC = () => {
         </div>
       )}
 
-      <div className="ds-card p-6 sm:p-8 space-y-5">
-        <div className="flex justify-end">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => speakThai(text, state.scaffolding.audioRate)}
-          >
-            <Volume2 className="h-4 w-4" />
-            Listen
-          </Button>
-        </div>
+      <div className="ds-card p-6 sm:p-8">
         <div className="font-thai flex flex-wrap gap-x-1 gap-y-2 text-[26px] sm:text-[30px] leading-[1.95]">
           {tokens.map((seg, i) => {
             if (!isThaiText(seg)) {

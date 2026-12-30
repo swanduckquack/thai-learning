@@ -11,12 +11,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'ThaiFlow — ADHD-Friendly Thai Learning',
-        short_name: 'ThaiFlow',
-        description:
-          'Energy-based, zero-guilt Thai learning with interactive script & tone lab, reading assistant, typing trainer, and dictionary.',
-        theme_color: '#f8f5ef',
-        background_color: '#f8f5ef',
+        name: 'ไทย',
+        short_name: 'ไทย',
+        theme_color: '#f6f5f2',
+        background_color: '#f6f5f2',
         display: 'standalone',
         icons: [
           {

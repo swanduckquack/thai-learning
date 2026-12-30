@@ -27,15 +27,14 @@ export const DictionaryVault: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-[32px] font-bold tracking-tight">Dictionary</h1>
+      <div className="flex justify-center">
         <SegmentedControl
           glass
           value={subTab}
           onChange={setSubTab}
           options={[
-            { value: 'dict', label: `All (${THAI_WORDS.length})` },
-            { value: 'vault', label: `Saved (${state.savedWords.length})` },
+            { value: 'dict', label: `${THAI_WORDS.length}` },
+            { value: 'vault', label: `♥ ${state.savedWords.length}` },
           ]}
         />
       </div>

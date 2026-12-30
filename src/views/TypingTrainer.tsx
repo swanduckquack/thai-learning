@@ -38,27 +38,24 @@ export const TypingTrainer: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-[32px] font-bold tracking-tight">Typing</h1>
-        <span className="text-[13px] tabular-nums text-[var(--text-secondary)]">
-          {doneCount} done
+      <div className="flex items-center justify-between gap-2">
+        <SegmentedControl
+          glass
+          value={String(lessonIdx)}
+          onChange={(v) => {
+            setLessonIdx(Number(v));
+            setTargetIdx(0);
+            setTyped('');
+          }}
+          options={TYPING_LESSONS.map((_l, i) => ({
+            value: String(i),
+            label: String(i + 1),
+          }))}
+        />
+        <span className="text-[12px] tabular-nums text-[var(--text-tertiary)]">
+          {doneCount}
         </span>
       </div>
-
-      <SegmentedControl
-        fullWidth
-        glass
-        value={String(lessonIdx)}
-        onChange={(v) => {
-          setLessonIdx(Number(v));
-          setTargetIdx(0);
-          setTyped('');
-        }}
-        options={TYPING_LESSONS.map((l, i) => ({
-          value: String(i),
-          label: `${i + 1}. ${l.title.split(' ')[0]}`,
-        }))}
-      />
 
       <div className="ds-card px-6 py-8 text-center space-y-5">
         <div className="flex items-center justify-center gap-3">

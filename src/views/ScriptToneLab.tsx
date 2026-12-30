@@ -58,16 +58,15 @@ export const ScriptToneLab: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-[32px] font-bold tracking-tight">Script</h1>
+      <div className="flex justify-center">
         <SegmentedControl
           glass
           value={subTab}
           onChange={setSubTab}
           options={[
-            { value: 'consonants', label: 'Consonants' },
-            { value: 'vowels', label: 'Vowels' },
-            { value: 'calculator', label: 'Tones' },
+            { value: 'consonants', label: 'ก' },
+            { value: 'vowels', label: '–า' },
+            { value: 'calculator', label: '↗' },
           ]}
         />
       </div>
