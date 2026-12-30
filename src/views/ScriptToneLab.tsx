@@ -10,6 +10,7 @@ import {
 } from '../lib/thaiToneEngine';
 import { speakThai } from '../lib/thaiAudio';
 import { useApp } from '../context/AppContext';
+import { Button, ListGroup, ListRow, SegmentedControl, Switch } from '../ui';
 
 export const ScriptToneLab: React.FC = () => {
   const { state } = useApp();
@@ -59,52 +60,36 @@ export const ScriptToneLab: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-[32px] font-bold tracking-tight">Script</h1>
-        <div className="ios-segment self-start">
-          {(
-            [
-              { id: 'consonants', label: 'Consonants' },
-              { id: 'vowels', label: 'Vowels' },
-              { id: 'calculator', label: 'Tones' },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              data-active={subTab === tab.id}
-              onClick={() => setSubTab(tab.id)}
-              className="ios-segment-btn px-3.5 py-1.5 text-[13px]"
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          glass
+          value={subTab}
+          onChange={setSubTab}
+          options={[
+            { value: 'consonants', label: 'Consonants' },
+            { value: 'vowels', label: 'Vowels' },
+            { value: 'calculator', label: 'Tones' },
+          ]}
+        />
       </div>
 
       {subTab === 'consonants' && (
-        <div className="ios-enter space-y-4">
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="ios-segment">
-              {(['all', 'high', 'mid', 'low'] as const).map((cls) => (
-                <button
-                  key={cls}
-                  type="button"
-                  data-active={classFilter === cls}
-                  onClick={() => setClassFilter(cls)}
-                  className="ios-segment-btn px-3 py-1 text-[12px]"
-                >
-                  {cls === 'all' ? 'All' : CLASS_META[cls].label}
-                </button>
-              ))}
+            <SegmentedControl
+              size="sm"
+              value={classFilter}
+              onChange={setClassFilter}
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'high', label: 'High' },
+                { value: 'mid', label: 'Mid' },
+                { value: 'low', label: 'Low' },
+              ]}
+            />
+            <div className="inline-flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
+              <span>Common ({filteredConsonants.length})</span>
+              <Switch checked={commonOnly} onChange={setCommonOnly} label="Common only" />
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[var(--text-secondary)]">
-              <input
-                type="checkbox"
-                checked={commonOnly}
-                onChange={(e) => setCommonOnly(e.target.checked)}
-                className="accent-[var(--accent)]"
-              />
-              Common ({filteredConsonants.length})
-            </label>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
@@ -115,7 +100,7 @@ export const ScriptToneLab: React.FC = () => {
                   key={c.char}
                   type="button"
                   onClick={() => speakThai(c.nameThai, state.scaffolding.audioRate)}
-                  className="ios-card ios-row flex flex-col items-center py-4 px-2 text-center"
+                  className="ds-card ios-row flex flex-col items-center py-4 px-2 text-center cursor-pointer"
                 >
                   <span
                     className={`font-thai text-[34px] font-medium leading-tight ${
@@ -140,51 +125,47 @@ export const ScriptToneLab: React.FC = () => {
       )}
 
       {subTab === 'vowels' && (
-        <div className="ios-enter ios-group divide-y ios-divider">
+        <ListGroup>
           {THAI_VOWELS.map((v) => (
-            <button
+            <ListRow
               key={v.pattern}
-              type="button"
               onClick={() => speakThai(v.exampleWord, state.scaffolding.audioRate)}
-              className="ios-row flex w-full items-center justify-between px-4 py-3 text-left"
-            >
-              <div className="flex items-center gap-4">
-                <span className="font-thai w-16 text-[22px] font-medium">{v.pattern}</span>
-                <div>
-                  <div className="text-[14px] font-medium">
-                    {v.phonetic}
-                    {state.scaffolding.showIpa && (
-                      <span className="ml-2 font-mono text-[12px] text-[var(--text-secondary)]">
-                        /{v.ipa}/
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-[12px] text-[var(--text-secondary)]">
-                    <span className="font-thai">{v.exampleWord}</span> · {v.exampleMeaning}
-                  </div>
-                </div>
-              </div>
-              <Volume2 className="h-4 w-4 text-[var(--text-tertiary)]" />
-            </button>
+              leading={<span className="font-thai inline-block w-14 text-[22px] font-medium">{v.pattern}</span>}
+              title={
+                <span>
+                  {v.phonetic}
+                  {state.scaffolding.showIpa && (
+                    <span className="ml-2 font-mono text-[12px] text-[var(--text-secondary)]">
+                      /{v.ipa}/
+                    </span>
+                  )}
+                </span>
+              }
+              subtitle={
+                <>
+                  <span className="font-thai">{v.exampleWord}</span> · {v.exampleMeaning}
+                </>
+              }
+              trailing={<Volume2 className="h-4 w-4 text-[var(--text-tertiary)]" />}
+            />
           ))}
-        </div>
+        </ListGroup>
       )}
 
       {subTab === 'calculator' && (
-        <div className="ios-enter mx-auto max-w-md space-y-5">
-          <div className="ios-card py-10 text-center space-y-3">
+        <div className="mx-auto max-w-md space-y-5">
+          <div className="ds-card py-10 text-center space-y-3">
             <div className="flex items-center justify-center gap-3">
               <span className={`font-thai text-7xl font-semibold ${toneMeta.colorClass}`}>
                 {exampleSyllable}
               </span>
-              <button
-                type="button"
+              <Button
+                variant="icon"
                 onClick={() => speakThai(exampleSyllable, state.scaffolding.audioRate)}
-                className="btn-icon p-2.5"
                 aria-label="Listen"
               >
                 <Volume2 className="h-5 w-5" />
-              </button>
+              </Button>
             </div>
             <div className={`text-[15px] font-semibold ${toneMeta.colorClass}`}>
               {toneMeta.arrow} {toneMeta.label}
@@ -192,71 +173,55 @@ export const ScriptToneLab: React.FC = () => {
             <p className="text-[12px] text-[var(--text-secondary)]">{toneResult.rule}</p>
           </div>
 
-          <div className="ios-group divide-y ios-divider">
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[14px]">Class</span>
-              <div className="ios-segment">
-                {(['high', 'mid', 'low'] as ConsonantClass[]).map((cls) => (
-                  <button
-                    key={cls}
-                    type="button"
-                    data-active={calcCls === cls}
-                    onClick={() => setCalcCls(cls)}
-                    className="ios-segment-btn px-3 py-1 text-[12px]"
-                  >
-                    {CLASS_META[cls].label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[14px]">Mark</span>
-              <div className="ios-segment">
-                {(
-                  [
-                    { id: 'none', label: '–' },
-                    { id: 'ek', label: '่' },
-                    { id: 'tho', label: '้' },
-                    { id: 'tri', label: '๊' },
-                    { id: 'chattawa', label: '๋' },
-                  ] as const
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    data-active={calcMark === m.id}
-                    onClick={() => setCalcMark(m.id)}
-                    className="ios-segment-btn font-thai px-2.5 py-1 text-[14px]"
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[14px]">Ending</span>
-              <div className="ios-segment">
-                {(
-                  [
-                    { id: 'live', label: 'Live' },
-                    { id: 'dead-short', label: 'Short' },
-                    { id: 'dead-long', label: 'Long' },
-                  ] as const
-                ).map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    disabled={calcMark !== 'none'}
-                    data-active={calcSyl === s.id}
-                    onClick={() => setCalcSyl(s.id)}
-                    className="ios-segment-btn px-2.5 py-1 text-[12px] disabled:opacity-35"
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ListGroup>
+            <ListRow
+              title="Class"
+              trailing={
+                <SegmentedControl
+                  size="sm"
+                  value={calcCls}
+                  onChange={setCalcCls}
+                  options={[
+                    { value: 'high', label: 'High' },
+                    { value: 'mid', label: 'Mid' },
+                    { value: 'low', label: 'Low' },
+                  ]}
+                />
+              }
+            />
+            <ListRow
+              title="Mark"
+              trailing={
+                <SegmentedControl
+                  size="sm"
+                  value={calcMark}
+                  onChange={setCalcMark}
+                  options={[
+                    { value: 'none', label: '–' },
+                    { value: 'ek', label: '่' },
+                    { value: 'tho', label: '้' },
+                    { value: 'tri', label: '๊' },
+                    { value: 'chattawa', label: '๋' },
+                  ]}
+                />
+              }
+            />
+            <ListRow
+              title="Ending"
+              trailing={
+                <SegmentedControl
+                  size="sm"
+                  value={calcSyl}
+                  onChange={setCalcSyl}
+                  options={[
+                    { value: 'live', label: 'Live' },
+                    { value: 'dead-short', label: 'Short' },
+                    { value: 'dead-long', label: 'Long' },
+                  ]}
+                />
+              }
+            />
+          </ListGroup>
         </div>
       )}
     </div>

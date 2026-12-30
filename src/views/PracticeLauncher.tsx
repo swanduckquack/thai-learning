@@ -1,16 +1,18 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronRight, Volume2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Volume2 } from 'lucide-react';
 import type { AppLevel, ConsonantClass, EnergyMode, ThaiTone } from '../types/app';
 import { THAI_CONSONANTS, THAI_WORDS } from '../data/thaiData';
 import { CLASS_META, TONE_META } from '../lib/thaiToneEngine';
 import { speakThai } from '../lib/thaiAudio';
 import { useApp } from '../context/AppContext';
+import { Button, ListGroup, ListRow, SegmentedControl, springs } from '../ui';
 
-const LEVELS: { id: AppLevel; label: string }[] = [
-  { id: 'script', label: 'Script' },
-  { id: 'core', label: 'Core' },
-  { id: 'reading', label: 'Reading' },
-  { id: 'fluency', label: 'Fluency' },
+const LEVELS: { value: AppLevel; label: string }[] = [
+  { value: 'script', label: 'Script' },
+  { value: 'core', label: 'Core' },
+  { value: 'reading', label: 'Reading' },
+  { value: 'fluency', label: 'Fluency' },
 ];
 
 const SESSIONS: { id: EnergyMode; label: string; count: number; meta: string }[] = [
@@ -179,27 +181,23 @@ export const PracticeLauncher: React.FC = () => {
     setDeck([]);
   };
 
-  // Active drill
   if (activeMode && !finished && deck[index]) {
     const item = deck[index];
-    const pct = Math.round(((index + (selected ? 1 : 0)) / deck.length) * 100);
+    const pct = ((index + (selected ? 1 : 0)) / deck.length) * 100;
     const toneMeta = TONE_META[item.tone];
     const isCorrect = selected === item.correctValue;
 
     return (
-      <div className="ios-enter mx-auto max-w-lg space-y-5">
+      <div className="mx-auto max-w-lg space-y-5">
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={exit}
-            className="text-[15px] font-medium text-[var(--accent)] transition active:opacity-60"
-          >
+          <Button variant="ghost" size="sm" onClick={exit} className="!px-2">
             Done
-          </button>
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]">
-            <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all duration-300 ease-out"
-              style={{ width: `${pct}%` }}
+          </Button>
+          <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]">
+            <motion.div
+              animate={{ width: `${pct}%` }}
+              transition={springs.gentle}
+              className="h-full rounded-full bg-[var(--accent)]"
             />
           </div>
           <span className="text-[13px] tabular-nums text-[var(--text-secondary)]">
@@ -207,11 +205,16 @@ export const PracticeLauncher: React.FC = () => {
           </span>
         </div>
 
-        <div className="ios-card px-6 py-10 text-center space-y-5">
-          <div className="text-[12px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+        <motion.div
+          key={item.id}
+          initial={{ opacity: 0, y: 10, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={springs.gentle}
+          className="ds-card px-6 py-10 text-center space-y-4"
+        >
+          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
             {item.prompt}
           </div>
-
           <div className="flex items-center justify-center gap-3">
             <span
               className={`font-thai text-6xl font-semibold ${
@@ -222,96 +225,86 @@ export const PracticeLauncher: React.FC = () => {
             >
               {item.thai}
             </span>
-            <button
-              type="button"
+            <Button
+              variant="icon"
               onClick={() => speakThai(item.audioText, state.scaffolding.audioRate)}
-              className="btn-icon p-2.5"
               aria-label="Listen"
             >
               <Volume2 className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
-
           {state.scaffolding.showPhonetics && item.hint && (
             <p className="text-[14px] text-[var(--text-secondary)]">{item.hint}</p>
           )}
-        </div>
+        </motion.div>
 
-        <div className="ios-group divide-y ios-divider">
+        <ListGroup>
           {item.options.map((opt) => {
             const chosen = selected === opt.value;
             const right = opt.value === item.correctValue;
             let textClass = 'text-[var(--text)]';
             if (selected !== null) {
-              if (right) textClass = 'text-emerald-600 dark:text-emerald-400 font-semibold';
+              if (right) textClass = 'text-[var(--accent)] font-semibold';
               else if (chosen) textClass = 'text-red-500 font-semibold';
               else textClass = 'text-[var(--text-tertiary)]';
             }
             return (
-              <button
+              <ListRow
                 key={opt.value}
-                type="button"
-                disabled={selected !== null}
-                onClick={() => handleAnswer(opt.value)}
-                className={`ios-row flex w-full items-center justify-between px-4 py-3.5 text-[16px] ${textClass}`}
-              >
-                <span>{opt.label}</span>
-                {selected !== null && right && <span className="text-[13px]">✓</span>}
-                {selected !== null && chosen && !right && <span className="text-[13px]">✕</span>}
-              </button>
+                onClick={selected === null ? () => handleAnswer(opt.value) : undefined}
+                title={<span className={textClass}>{opt.label}</span>}
+                trailing={
+                  selected !== null && right ? (
+                    <span className="text-[13px] font-semibold text-[var(--accent)]">✓</span>
+                  ) : selected !== null && chosen ? (
+                    <span className="text-[13px] font-semibold text-red-500">✕</span>
+                  ) : null
+                }
+              />
             );
           })}
-        </div>
+        </ListGroup>
 
         {selected !== null && (
-          <div className="ios-enter flex items-center justify-between gap-3 pt-1">
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={springs.snappy}
+            className="flex items-center justify-between gap-3 pt-1"
+          >
             <span className="text-[13px] text-[var(--text-secondary)]">
               {isCorrect ? item.note : `Answer: ${item.note}`}
             </span>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="btn-primary px-5 py-2.5 text-[14px]"
-            >
+            <Button variant="primary" onClick={handleNext}>
               {index + 1 >= deck.length ? 'Finish' : 'Next'}
-            </button>
-          </div>
+            </Button>
+          </motion.div>
         )}
       </div>
     );
   }
 
-  // Done screen
   if (activeMode && finished) {
     return (
-      <div className="ios-enter mx-auto max-w-sm ios-card p-8 text-center space-y-6">
+      <div className="mx-auto max-w-sm ds-card p-8 text-center space-y-6">
         <div className="space-y-1">
-          <div className="text-[40px] font-semibold tabular-nums tracking-tight">
+          <div className="text-[44px] font-semibold tabular-nums tracking-tight">
             {correctCount}/{deck.length}
           </div>
           <p className="text-[14px] text-[var(--text-secondary)]">Session complete</p>
         </div>
         <div className="flex flex-col gap-2.5">
-          <button
-            type="button"
-            onClick={() => startSession(activeMode)}
-            className="btn-primary w-full py-3 text-[15px]"
-          >
+          <Button variant="primary" size="lg" className="w-full" onClick={() => startSession(activeMode)}>
             Again
-          </button>
-          <button
-            type="button"
-            onClick={exit}
-            className="btn-secondary w-full py-3 text-[15px]"
-          >
+          </Button>
+          <Button variant="secondary" size="lg" className="w-full" onClick={exit}>
             Done
-          </button>
+          </Button>
         </div>
       </div>
     );
   }
 
-  // Home launcher
   return (
     <div className="mx-auto max-w-lg space-y-8">
       <div className="flex items-baseline justify-between">
@@ -323,47 +316,29 @@ export const PracticeLauncher: React.FC = () => {
         )}
       </div>
 
-      {/* Session Picker — iOS inset grouped list */}
-      <section className="space-y-2">
-        <h2 className="px-3 text-[12px] font-medium uppercase tracking-wide text-[var(--text-secondary)]">
-          Session
-        </h2>
-        <div className="ios-group divide-y ios-divider">
-          {SESSIONS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => startSession(s.id)}
-              className="ios-row flex w-full items-center justify-between px-4 py-3.5 text-left"
-            >
-              <div>
-                <div className="text-[16px] font-medium">{s.label}</div>
-                <div className="text-[13px] text-[var(--text-secondary)]">{s.meta}</div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)]" />
-            </button>
-          ))}
-        </div>
-      </section>
+      <ListGroup title="Session">
+        {SESSIONS.map((s) => (
+          <ListRow
+            key={s.id}
+            title={s.label}
+            subtitle={s.meta}
+            chevron
+            onClick={() => startSession(s.id)}
+          />
+        ))}
+      </ListGroup>
 
-      {/* Level Picker — clean segmented control */}
       <section className="space-y-2">
-        <h2 className="px-3 text-[12px] font-medium uppercase tracking-wide text-[var(--text-secondary)]">
+        <h2 className="px-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
           Level
         </h2>
-        <div className="ios-segment w-full">
-          {LEVELS.map((lvl) => (
-            <button
-              key={lvl.id}
-              type="button"
-              data-active={state.currentLevel === lvl.id}
-              onClick={() => setLevel(lvl.id)}
-              className="ios-segment-btn flex-1 py-2 text-[13px]"
-            >
-              {lvl.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          fullWidth
+          glass
+          value={state.currentLevel}
+          onChange={setLevel}
+          options={LEVELS}
+        />
       </section>
     </div>
   );

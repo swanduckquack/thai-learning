@@ -1,42 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f2f2f7;
+  /* Neutral canvas */
+  --bg: #f3f4f7;
+  --bg-sheen-a: rgba(214, 226, 245, 0.55);
+  --bg-sheen-b: rgba(235, 238, 246, 0.45);
+
+  /* Solid elevated surfaces */
   --surface: #ffffff;
-  --surface-secondary: #e5e5ea;
-  --surface-hover: #f7f7fa;
+  --surface-secondary: rgba(118, 118, 128, 0.12);
+  --surface-hover: rgba(118, 118, 128, 0.06);
+
+  /* Liquid Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(0, 0, 0, 0.055);
+  --glass-specular: rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --glass-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+
+  /* Hairlines & ink */
   --separator: rgba(0, 0, 0, 0.06);
-  --text: #000000;
-  --text-secondary: rgba(60, 60, 67, 0.6);
-  --text-tertiary: rgba(60, 60, 67, 0.38);
+  --text: #0b0b0f;
+  --text-secondary: rgba(11, 11, 15, 0.56);
+  --text-tertiary: rgba(11, 11, 15, 0.36);
+
+  /* Single restrained accent */
   --accent: #007aff;
   --accent-hover: #0066d6;
   --accent-soft: rgba(0, 122, 255, 0.1);
   --accent-text: #ffffff;
-  --nav-bg: rgba(242, 242, 247, 0.82);
 
-  /* Tones — crisp, distinct, non-neon */
+  /* Thai tones (semantic, non-neon) */
   --tone-mid: #3a3a3c;
   --tone-low: #007aff;
   --tone-falling: #d70015;
   --tone-high: #b25000;
   --tone-rising: #248a3d;
+
+  /* Radius scale */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 }
 
 .dark {
-  --bg: #000000;
-  --surface: #1c1c1e;
-  --surface-secondary: #2c2c2e;
-  --surface-hover: #252528;
-  --separator: rgba(255, 255, 255, 0.07);
-  --text: #ffffff;
-  --text-secondary: rgba(235, 235, 245, 0.6);
-  --text-tertiary: rgba(235, 235, 245, 0.35);
+  --bg: #08080a;
+  --bg-sheen-a: rgba(34, 40, 52, 0.55);
+  --bg-sheen-b: rgba(24, 25, 30, 0.45);
+
+  --surface: #161619;
+  --surface-secondary: rgba(255, 255, 255, 0.1);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+
+  --glass-bg: rgba(28, 28, 32, 0.62);
+  --glass-bg-strong: rgba(30, 30, 35, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-edge: rgba(255, 255, 255, 0.06);
+  --glass-specular: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --glass-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+
+  --separator: rgba(255, 255, 255, 0.065);
+  --text: #f5f5f7;
+  --text-secondary: rgba(245, 245, 247, 0.58);
+  --text-tertiary: rgba(245, 245, 247, 0.35);
+
   --accent: #0a84ff;
   --accent-hover: #3399ff;
   --accent-soft: rgba(10, 132, 255, 0.16);
   --accent-text: #ffffff;
-  --nav-bg: rgba(20, 20, 22, 0.82);
 
   --tone-mid: #e5e5ea;
   --tone-low: #409cff;
@@ -48,13 +83,18 @@
 @layer base {
   html,
   body {
+    min-height: 100%;
     background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 36rem at 18% -6%, var(--bg-sheen-a), transparent 65%),
+      radial-gradient(48rem 32rem at 88% 8%, var(--bg-sheen-b), transparent 65%);
+    background-attachment: fixed;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
-      color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -63,18 +103,71 @@
   line-height: 1.5;
 }
 
-/* iOS inset grouped container */
+/* Liquid Glass surface primitive */
+.glass-surface {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 0 0 0.5px var(--glass-edge),
+    var(--glass-shadow);
+}
+
+.glass-surface-strong {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 0 0 0.5px var(--glass-edge),
+    var(--glass-shadow);
+}
+
+.glass-pill {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 0 0 0.5px var(--glass-edge),
+    var(--glass-shadow-sm);
+}
+
+/* Clean elevated card (non-glass content surface) */
+.ds-card {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 0 0 0.5px var(--glass-edge),
+    0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dark .ds-card {
+  box-shadow: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Hairline helper that overrides Tailwind v4 divide-y currentColor */
+.ds-list > :not(:last-child) {
+  border-bottom: 0.5px solid var(--separator);
+}
+
+/* Legacy helpers kept for smooth migration */
 .ios-group {
   background-color: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: inset 0 0 0 0.5px var(--glass-edge);
 }
-
+.ios-group > :not(:last-child) {
+  border-bottom: 0.5px solid var(--separator) !important;
+  border-color: var(--separator) !important;
+}
 .ios-card {
   background-color: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 0.5px var(--glass-edge);
 }
-
 .ios-row {
   transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -83,108 +176,10 @@
 }
 .ios-row:active {
   transform: scale(0.992);
-  background-color: var(--surface-secondary);
 }
 
 .ios-divider {
   border-color: var(--separator);
-}
-
-/* Override Tailwind v4 divide-y / divide-x currentColor with subtle hairline */
-.ios-group > :not(:last-child) {
-  border-color: var(--separator) !important;
-}
-.ios-divider > :not(:last-child),
-.ios-divider > :not(:first-child) {
-  border-color: var(--separator) !important;
-}
-
-/* iOS Segmented Control */
-.ios-segment {
-  background-color: var(--surface-secondary);
-  border-radius: 9px;
-  padding: 2px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.ios-segment-btn {
-  border-radius: 7px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.12s ease;
-}
-.ios-segment-btn:hover {
-  color: var(--text);
-}
-.ios-segment-btn:active {
-  transform: scale(0.96);
-}
-.ios-segment-btn[data-active='true'] {
-  background-color: var(--surface);
-  color: var(--text);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
-}
-
-/* Buttons */
-.btn-primary {
-  background-color: var(--accent);
-  color: var(--accent-text);
-  border-radius: 12px;
-  font-weight: 600;
-  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, opacity 0.15s ease;
-}
-.btn-primary:hover {
-  background-color: var(--accent-hover);
-}
-.btn-primary:active {
-  transform: scale(0.96);
-}
-
-.btn-secondary {
-  background-color: var(--surface-secondary);
-  color: var(--text);
-  border-radius: 12px;
-  font-weight: 500;
-  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease;
-}
-.btn-secondary:hover {
-  opacity: 0.85;
-}
-.btn-secondary:active {
-  transform: scale(0.96);
-}
-
-.btn-icon {
-  color: var(--text-secondary);
-  border-radius: 10px;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
-}
-.btn-icon:hover {
-  background-color: var(--surface-secondary);
-  color: var(--text);
-}
-.btn-icon:active {
-  transform: scale(0.92);
-}
-
-/* Subtle iOS view fade + lift */
-@keyframes iosEnter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ios-enter {
-  animation: iosEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Tones */
@@ -199,12 +194,6 @@
 .tone-bg-falling { background-color: color-mix(in srgb, var(--tone-falling) 10%, transparent); }
 .tone-bg-high { background-color: color-mix(in srgb, var(--tone-high) 10%, transparent); }
 .tone-bg-rising { background-color: color-mix(in srgb, var(--tone-rising) 10%, transparent); }
-
-.tone-border-mid { border-color: color-mix(in srgb, var(--tone-mid) 25%, transparent); }
-.tone-border-low { border-color: color-mix(in srgb, var(--tone-low) 25%, transparent); }
-.tone-border-falling { border-color: color-mix(in srgb, var(--tone-falling) 25%, transparent); }
-.tone-border-high { border-color: color-mix(in srgb, var(--tone-high) 25%, transparent); }
-.tone-border-rising { border-color: color-mix(in srgb, var(--tone-rising) 25%, transparent); }
 
 /* Consonant classes */
 .cls-high { color: var(--tone-rising); }

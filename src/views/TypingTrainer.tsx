@@ -4,6 +4,7 @@ import { KEDMANEE_CHAR_MAP, KEDMANEE_ROWS, TYPING_LESSONS } from '../data/typing
 import { WORD_LOOKUP } from '../data/thaiData';
 import { speakThai } from '../lib/thaiAudio';
 import { useApp } from '../context/AppContext';
+import { Button, SegmentedControl } from '../ui';
 
 export const TypingTrainer: React.FC = () => {
   const { state } = useApp();
@@ -44,25 +45,22 @@ export const TypingTrainer: React.FC = () => {
         </span>
       </div>
 
-      <div className="ios-segment w-full overflow-x-auto">
-        {TYPING_LESSONS.map((l, i) => (
-          <button
-            key={l.id}
-            type="button"
-            data-active={lessonIdx === i}
-            onClick={() => {
-              setLessonIdx(i);
-              setTargetIdx(0);
-              setTyped('');
-            }}
-            className="ios-segment-btn flex-1 whitespace-nowrap px-3 py-1.5 text-[12px]"
-          >
-            {i + 1}. {l.title.split(' ')[0]}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        fullWidth
+        glass
+        value={String(lessonIdx)}
+        onChange={(v) => {
+          setLessonIdx(Number(v));
+          setTargetIdx(0);
+          setTyped('');
+        }}
+        options={TYPING_LESSONS.map((l, i) => ({
+          value: String(i),
+          label: `${i + 1}. ${l.title.split(' ')[0]}`,
+        }))}
+      />
 
-      <div className="ios-card px-6 py-8 text-center space-y-5">
+      <div className="ds-card px-6 py-8 text-center space-y-5">
         <div className="flex items-center justify-center gap-3">
           <div className="font-thai text-[42px] sm:text-[52px] font-medium tracking-wide">
             {Array.from(target).map((ch, i) => {
@@ -86,14 +84,13 @@ export const TypingTrainer: React.FC = () => {
               );
             })}
           </div>
-          <button
-            type="button"
+          <Button
+            variant="icon"
             onClick={() => speakThai(target, state.scaffolding.audioRate)}
-            className="btn-icon p-2"
             aria-label="Listen"
           >
             <Volume2 className="h-5 w-5" />
-          </button>
+          </Button>
         </div>
 
         {dictEntry && state.scaffolding.showGloss && (
@@ -110,22 +107,17 @@ export const TypingTrainer: React.FC = () => {
             value={typed}
             onChange={(e) => handleInput(e.target.value)}
             placeholder="Type…"
-            className={`font-thai w-full rounded-xl bg-[var(--bg)] px-4 py-2.5 text-center text-[22px] outline-none ring-1 transition ${
+            className={`font-thai w-full rounded-[14px] bg-[var(--surface-secondary)] px-4 py-2.5 text-center text-[22px] outline-none ring-2 transition ${
               isComplete
                 ? 'ring-[var(--accent)]'
                 : !isOk
                 ? 'ring-red-500'
-                : 'ring-transparent focus:ring-[var(--accent)]'
+                : 'ring-transparent focus:ring-[var(--accent)]/60'
             }`}
           />
-          <button
-            type="button"
-            onClick={() => setTyped('')}
-            className="btn-icon p-2.5"
-            aria-label="Reset"
-          >
+          <Button variant="icon" onClick={() => setTyped('')} aria-label="Reset">
             <RotateCcw className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         {nextKey && (
@@ -139,7 +131,6 @@ export const TypingTrainer: React.FC = () => {
         )}
       </div>
 
-      {/* Apple-style Keycap Layout */}
       <div className="overflow-x-auto pb-1">
         <div className="min-w-[580px] space-y-1.5">
           {KEDMANEE_ROWS.map((row, rIdx) => (
@@ -157,10 +148,10 @@ export const TypingTrainer: React.FC = () => {
                     key={key.en}
                     type="button"
                     onClick={() => handleInput(typed + (isS ? key.shift : key.normal))}
-                    className={`flex h-11 w-11 flex-col items-center justify-center rounded-lg text-xs shadow-xs transition active:scale-95 ${
+                    className={`flex h-11 w-11 flex-col items-center justify-center rounded-[10px] text-xs cursor-pointer transition active:scale-95 ${
                       active
-                        ? 'bg-[var(--accent)] text-white'
-                        : 'bg-[var(--surface)] border border-[var(--separator)] hover:bg-[var(--surface-hover)]'
+                        ? 'bg-[var(--accent)] text-white shadow-sm'
+                        : 'glass-pill hover:opacity-90'
                     }`}
                   >
                     <span className={`font-thai text-[9px] leading-none ${isS ? 'font-bold' : 'opacity-40'}`}>
