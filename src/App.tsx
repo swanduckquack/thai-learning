@@ -22,11 +22,11 @@ import { DictionaryVault } from './views/DictionaryVault';
 import { DesignSystemView } from './views/DesignSystemView';
 
 const NAV_ITEMS: { value: AppTab; label: string; icon: React.FC<{ className?: string }> }[] = [
-  { value: 'practice', label: 'Practice', icon: Zap },
+  { value: 'practice', label: 'Feed', icon: Zap },
   { value: 'script', label: 'Script', icon: Languages },
   { value: 'reader', label: 'Reader', icon: BookOpen },
   { value: 'typing', label: 'Typing', icon: Keyboard },
-  { value: 'dictionary', label: 'Dictionary', icon: Search },
+  { value: 'dictionary', label: 'Bank', icon: Search },
 ];
 
 export default function App() {

@@ -1,83 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  /* Neutral canvas */
-  --bg: #f3f4f7;
-  --bg-sheen-a: rgba(214, 226, 245, 0.55);
-  --bg-sheen-b: rgba(235, 238, 246, 0.45);
+  /* Editorial warm-neutral paper canvas */
+  --bg: #f6f5f2;
+  --bg-sheen-a: rgba(232, 229, 222, 0.7);
+  --bg-sheen-b: rgba(218, 224, 232, 0.45);
 
-  /* Solid elevated surfaces */
+  /* Crisp elevated surfaces */
   --surface: #ffffff;
-  --surface-secondary: rgba(118, 118, 128, 0.12);
-  --surface-hover: rgba(118, 118, 128, 0.06);
+  --surface-secondary: rgba(17, 17, 19, 0.06);
+  --surface-hover: rgba(17, 17, 19, 0.04);
 
-  /* Liquid Glass surfaces */
-  --glass-bg: rgba(255, 255, 255, 0.68);
-  --glass-bg-strong: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-edge: rgba(0, 0, 0, 0.055);
+  /* Subtle Liquid Glass floating chrome */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-edge: rgba(17, 17, 19, 0.06);
   --glass-specular: rgba(255, 255, 255, 0.92);
-  --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --glass-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  --glass-shadow: 0 10px 34px rgba(17, 17, 19, 0.07), 0 1px 2px rgba(17, 17, 19, 0.04);
+  --glass-shadow-sm: 0 2px 10px rgba(17, 17, 19, 0.05), 0 0.5px 1px rgba(17, 17, 19, 0.04);
 
-  /* Hairlines & ink */
-  --separator: rgba(0, 0, 0, 0.06);
-  --text: #0b0b0f;
-  --text-secondary: rgba(11, 11, 15, 0.56);
-  --text-tertiary: rgba(11, 11, 15, 0.36);
+  /* Hairlines & bold editorial ink */
+  --separator: rgba(17, 17, 19, 0.06);
+  --text: #111113;
+  --text-secondary: rgba(17, 17, 19, 0.55);
+  --text-tertiary: rgba(17, 17, 19, 0.34);
 
-  /* Single restrained accent */
-  --accent: #007aff;
-  --accent-hover: #0066d6;
-  --accent-soft: rgba(0, 122, 255, 0.1);
+  /* Editorial monochrome accent (no generic iOS Settings blue) */
+  --accent: #111113;
+  --accent-hover: #2c2c30;
+  --accent-soft: rgba(17, 17, 19, 0.08);
   --accent-text: #ffffff;
 
-  /* Thai tones (semantic, non-neon) */
-  --tone-mid: #3a3a3c;
-  --tone-low: #007aff;
-  --tone-falling: #d70015;
-  --tone-high: #b25000;
-  --tone-rising: #248a3d;
+  /* Thai tones (semantic, restrained) */
+  --tone-mid: #3f3f46;
+  --tone-low: #2563eb;
+  --tone-falling: #dc2626;
+  --tone-high: #d97706;
+  --tone-rising: #059669;
 
   /* Radius scale */
   --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
 }
 
 .dark {
-  --bg: #08080a;
-  --bg-sheen-a: rgba(34, 40, 52, 0.55);
-  --bg-sheen-b: rgba(24, 25, 30, 0.45);
+  --bg: #0c0c0e;
+  --bg-sheen-a: rgba(42, 40, 48, 0.45);
+  --bg-sheen-b: rgba(24, 28, 36, 0.45);
 
-  --surface: #161619;
-  --surface-secondary: rgba(255, 255, 255, 0.1);
-  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface: #151518;
+  --surface-secondary: rgba(255, 255, 255, 0.08);
+  --surface-hover: rgba(255, 255, 255, 0.04);
 
-  --glass-bg: rgba(28, 28, 32, 0.62);
-  --glass-bg-strong: rgba(30, 30, 35, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-edge: rgba(255, 255, 255, 0.06);
-  --glass-specular: rgba(255, 255, 255, 0.16);
-  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --glass-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(24, 24, 28, 0.62);
+  --glass-bg-strong: rgba(26, 26, 30, 0.82);
+  --glass-edge: rgba(255, 255, 255, 0.07);
+  --glass-specular: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --glass-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.38), inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
 
-  --separator: rgba(255, 255, 255, 0.065);
+  --separator: rgba(255, 255, 255, 0.06);
   --text: #f5f5f7;
-  --text-secondary: rgba(245, 245, 247, 0.58);
-  --text-tertiary: rgba(245, 245, 247, 0.35);
+  --text-secondary: rgba(245, 245, 247, 0.56);
+  --text-tertiary: rgba(245, 245, 247, 0.32);
 
-  --accent: #0a84ff;
-  --accent-hover: #3399ff;
-  --accent-soft: rgba(10, 132, 255, 0.16);
-  --accent-text: #ffffff;
+  --accent: #f5f5f7;
+  --accent-hover: #dedee3;
+  --accent-soft: rgba(255, 255, 255, 0.11);
+  --accent-text: #0c0c0e;
 
-  --tone-mid: #e5e5ea;
-  --tone-low: #409cff;
-  --tone-falling: #ff6961;
-  --tone-high: #ffd426;
-  --tone-rising: #32d74b;
+  --tone-mid: #d4d4d8;
+  --tone-low: #60a5fa;
+  --tone-falling: #f87171;
+  --tone-high: #fbbf24;
+  --tone-rising: #34d399;
 }
 
 @layer base {
@@ -86,28 +84,27 @@
     min-height: 100%;
     background-color: var(--bg);
     background-image:
-      radial-gradient(60rem 36rem at 18% -6%, var(--bg-sheen-a), transparent 65%),
-      radial-gradient(48rem 32rem at 88% 8%, var(--bg-sheen-b), transparent 65%);
+      radial-gradient(56rem 38rem at 15% -5%, var(--bg-sheen-a), transparent 68%),
+      radial-gradient(46rem 32rem at 90% 95%, var(--bg-sheen-b), transparent 68%);
     background-attachment: fixed;
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
 .font-thai {
-  font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.5;
+  font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+  line-height: 1.45;
 }
 
-/* Liquid Glass surface primitive */
+/* Liquid Glass primitives */
 .glass-surface {
   background-color: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   box-shadow:
     inset 0 1px 0 0 var(--glass-specular),
     inset 0 0 0 0.5px var(--glass-edge),
@@ -116,8 +113,8 @@
 
 .glass-surface-strong {
   background-color: var(--glass-bg-strong);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
   box-shadow:
     inset 0 1px 0 0 var(--glass-specular),
     inset 0 0 0 0.5px var(--glass-edge),
@@ -126,50 +123,43 @@
 
 .glass-pill {
   background-color: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
   box-shadow:
     inset 0 1px 0 0 var(--glass-specular),
     inset 0 0 0 0.5px var(--glass-edge),
     var(--glass-shadow-sm);
 }
 
-/* Clean elevated card (non-glass content surface) */
+/* Content card */
 .ds-card {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow:
     inset 0 0 0 0.5px var(--glass-edge),
-    0 2px 12px rgba(0, 0, 0, 0.03);
+    0 2px 14px rgba(0, 0, 0, 0.03);
 }
 
 .dark .ds-card {
   box-shadow: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-/* Hairline helper that overrides Tailwind v4 divide-y currentColor */
 .ds-list > :not(:last-child) {
   border-bottom: 0.5px solid var(--separator);
 }
 
-/* Legacy helpers kept for smooth migration */
-.ios-group {
-  background-color: var(--surface);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: inset 0 0 0 0.5px var(--glass-edge);
+/* Hide scrollbars cleanly for the WURRD-style vertical word feed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-.ios-group > :not(:last-child) {
-  border-bottom: 0.5px solid var(--separator) !important;
-  border-color: var(--separator) !important;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-.ios-card {
-  background-color: var(--surface);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 0.5px var(--glass-edge);
-}
+
+/* Row interaction */
 .ios-row {
-  transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background-color 0.14s ease, transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .ios-row:hover {
   background-color: var(--surface-hover);
@@ -178,11 +168,7 @@
   transform: scale(0.992);
 }
 
-.ios-divider {
-  border-color: var(--separator);
-}
-
-/* Tones */
+/* Tone tokens */
 .tone-mid { color: var(--tone-mid); }
 .tone-low { color: var(--tone-low); }
 .tone-falling { color: var(--tone-falling); }
