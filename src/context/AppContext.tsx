@@ -23,6 +23,7 @@ import {
   upsertSavedWordSupabase,
 } from '../lib/storage';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { setPreferredThaiVoice } from '../lib/thaiAudio';
 
 interface AppContextValue {
   state: AppStateData;
@@ -61,6 +62,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       root.classList.remove('dark');
     }
   }, [state.scaffolding.theme]);
+
+  // Sync preferred Thai voice to audio helper
+  useEffect(() => {
+    setPreferredThaiVoice(state.scaffolding.voiceName);
+  }, [state.scaffolding.voiceName]);
 
   // Persist locally whenever state changes
   useEffect(() => {

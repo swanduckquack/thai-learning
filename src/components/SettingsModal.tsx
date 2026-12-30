@@ -1,14 +1,16 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Cloud,
   Download,
   LogOut,
   RefreshCw,
   Upload,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { supabase } from '../lib/supabase';
+import { getThaiVoices, speakThai } from '../lib/thaiAudio';
 
 interface SettingsModalProps {
   open: boolean;
@@ -34,7 +36,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   const [authMsg, setAuthMsg] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [importMsg, setImportMsg] = useState<string | null>(null);
+  const [thaiVoices, setThaiVoices] = useState<SpeechSynthesisVoice[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!open || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const load = () => setThaiVoices(getThaiVoices());
+    load();
+    window.speechSynthesis.addEventListener('voiceschanged', load);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', load);
+  }, [open]);
 
   if (!open) return null;
 
@@ -152,6 +163,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   ))}
                 </div>
               </div>
+              {thaiVoices.length > 0 && (
+                <div className="flex items-center justify-between gap-3 px-4 py-2.5 text-[15px]">
+                  <span>Voice</span>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <select
+                      value={scaffolding.voiceName ?? thaiVoices[0]?.name ?? ''}
+                      onChange={(e) => {
+                        updateScaffolding({ voiceName: e.target.value });
+                        speakThai('สวัสดีครับ วันนี้อากาศดีมาก', scaffolding.audioRate, e.target.value);
+                      }}
+                      className="max-w-[170px] truncate rounded-lg bg-[var(--surface-secondary)] px-2.5 py-1 text-[12px] text-[var(--text)] outline-none"
+                    >
+                      {thaiVoices.map((v) => (
+                        <option key={v.name} value={v.name}>
+                          {v.name}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => speakThai('สวัสดีครับ วันนี้อากาศดีมาก', scaffolding.audioRate, scaffolding.voiceName)}
+                      className="btn-icon p-1.5"
+                      aria-label="Test voice"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
 

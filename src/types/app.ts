@@ -12,6 +12,7 @@ export interface ScaffoldingSettings {
   showGloss: boolean;
   audioRate: 0.7 | 1;
   theme: 'light' | 'dark';
+  voiceName?: string;
 }
 
 export interface ThaiConsonant {
